@@ -51,7 +51,7 @@ else()
   function(test name)
     string(REPLACE "/" "_" out ${name})
     add_executable(${out} ${CMAKE_CURRENT_LIST_DIR}/${name}.cpp)
-    add_custom_command(TARGET ${out} COMMAND ./${out})
+    add_custom_command(TARGET ${out} COMMAND ${out})
   endfunction()
 endif()
 
