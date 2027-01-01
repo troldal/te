@@ -8,6 +8,14 @@ include_directories(${CMAKE_CURRENT_LIST_DIR})
 
 test(te)
 
+if (NOT EMSCRIPTEN)
+  # Emscripten needs special options for a shared library
+  add_library(shape_library SHARED shared/library.cpp)
+  target_compile_definitions(shape_library PRIVATE BUILD_SHAPE_LIBRARY)
+  test(shared/host)
+  target_link_libraries(shared_host PRIVATE shape_library)
+endif()
+
 # The build of fail/${name}.cpp must stop with this message
 function(test_does_not_compile name message)
   add_executable(fail_${name} EXCLUDE_FROM_ALL fail/${name}.cpp)
